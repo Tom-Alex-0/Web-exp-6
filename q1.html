@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Budget Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e1eaf7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+      width: 600px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      width: 80%;
+      margin: 15px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .percentages {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+
+    .percentages div {
+      flex: 1;
+      margin: 0 10px;
+    }
+
+    .percentages input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+    }
+
+    button {
+      background-color: #324dcf;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2b3fbf;
+    }
+
+    .results {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .result-box {
+      flex: 1;
+      margin: 10px;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #f8f9fa;
+    }
+
+    .result-box h3 {
+      margin-bottom: 10px;
+    }
+
+    .room-rent { color: red; }
+    .accessories { color: green; }
+    .emergency { color: orange; }
+    .saving { color: blue; }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Budget Calculator App</h1>
+    <p>Enter Amount to Manage</p>
+    <input type="number" id="totalAmount" placeholder="Enter total amount" />
+
+    <h3>How would you like to divide your money?</h3>
+
+    <div class="percentages">
+      <div>
+        <label>Room Rent(%)</label>
+        <input type="number" id="rentPercent" value="10" />
+      </div>
+      <div>
+        <label>Accessories(%)</label>
+        <input type="number" id="accessoriesPercent" value="40" />
+      </div>
+      <div>
+        <label>Emergency(%)</label>
+        <input type="number" id="emergencyPercent" value="20" />
+      </div>
+      <div>
+        <label>Saving(%)</label>
+        <input type="number" id="savingPercent" value="30" />
+      </div>
+    </div>
+
+    <button id="evaluateBtn">Evaluate My Money</button>
+
+    <div class="results">
+      <div class="result-box room-rent">
+        <h3>Room Rent</h3>
+        <div id="rentResult">Rs.0.00</div>
+      </div>
+      <div class="result-box accessories">
+        <h3>Accessories</h3>
+        <div id="accessoriesResult">Rs.0.00</div>
+      </div>
+      <div class="result-box emergency">
+        <h3>Emergency</h3>
+        <div id="emergencyResult">Rs.0.00</div>
+      </div>
+      <div class="result-box saving">
+        <h3>Saving</h3>
+        <div id="savingResult">Rs.0.00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery Library -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- jQuery Logic -->
+  <script>
+    $(document).ready(function() {
+      $('#evaluateBtn').click(function() {
+        const amount = parseFloat($('#totalAmount').val());
+        const rentP = parseFloat($('#rentPercent').val());
+        const accessoriesP = parseFloat($('#accessoriesPercent').val());
+        const emergencyP = parseFloat($('#emergencyPercent').val());
+        const savingP = parseFloat($('#savingPercent').val());
+
+        const totalPercentage = rentP + accessoriesP + emergencyP + savingP;
+
+        if (isNaN(amount) || amount <= 0) {
+          alert("Please enter a valid amount.");
+          return;
+        }
+
+        if (totalPercentage !== 100) {
+          alert("Total percentage must be exactly 100%!");
+          return;
+        }
+
+        const rent = amount * (rentP / 100);
+        const accessories = amount * (accessoriesP / 100);
+        const emergency = amount * (emergencyP / 100);
+        const saving = amount * (savingP / 100);
+
+        $('#rentResult').html(`Rs.${rent.toFixed(2)}`);
+        $('#accessoriesResult').html(`Rs.${accessories.toFixed(2)}`);
+        $('#emergencyResult').html(`Rs.${emergency.toFixed(2)}`);
+        $('#savingResult').html(`Rs.${saving.toFixed(2)}`);
+      });
+    });
+  </script>
+
+</body>
+</html>
